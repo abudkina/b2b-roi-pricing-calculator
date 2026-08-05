@@ -32,6 +32,8 @@ npm run dev
 
 Откройте адрес из терминала (обычно `http://127.0.0.1:5173`).
 
+Демо на GitHub Pages: https://abudkina.github.io/b2b-roi-pricing-calculator/
+
 Сборка:
 
 ```bash

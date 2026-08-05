@@ -5,6 +5,7 @@ import { formatByType, formatCurrency, formatMonths, formatPercent } from '../ut
 import { renderChart } from './charts';
 import { AnimatedCounter } from './AnimatedCounter';
 import { logger } from '../utils/logger';
+import { assetUrl } from '../utils/paths';
 
 interface CaseWithResult {
   study: CaseStudy;
@@ -79,12 +80,12 @@ export class CasesPage {
     const header = document.createElement('header');
     header.className = 'шапка';
     header.innerHTML = `
-      <a class="шапка__бренд" href="./index.html" aria-label="На главную — ${this.config.brandName}">
-        <img src="./logo.svg" alt="${this.config.brandName}" width="200" height="48" class="шапка__лого" />
+      <a class="шапка__бренд" href="${assetUrl('index.html')}" aria-label="На главную — ${this.config.brandName}">
+        <img src="${assetUrl('logo.svg')}" alt="${this.config.brandName}" width="200" height="48" class="шапка__лого" />
       </a>
       <nav class="шапка__навигация" aria-label="Основная навигация">
-        <a class="шапка__ссылка" href="./index.html">Калькулятор</a>
-        <a class="шапка__ссылка шапка__ссылка--активна" href="./cases.html" aria-current="page">Кейсы</a>
+        <a class="шапка__ссылка" href="${assetUrl('index.html')}">Калькулятор</a>
+        <a class="шапка__ссылка шапка__ссылка--активна" href="${assetUrl('cases.html')}" aria-current="page">Кейсы</a>
       </nav>
     `;
     return header;
@@ -236,7 +237,7 @@ export class CasesPage {
 
     const link = document.createElement('a');
     link.className = 'кнопка кнопка--вторичная кейс__cta';
-    link.href = './index.html';
+    link.href = assetUrl('index.html');
     link.textContent = 'Рассчитать для своей компании';
 
     article.append(head, hero, metrics, charts, params, link);
@@ -249,7 +250,7 @@ export class CasesPage {
     section.innerHTML = `
       <h2>Готовы увидеть свою цифру?</h2>
       <p>Пройдите короткий опросник — получите отчёт с графиками для руководства.</p>
-      <a class="кнопка кнопка--основная" href="./index.html">Открыть калькулятор</a>
+      <a class="кнопка кнопка--основная" href="${assetUrl('index.html')}">Открыть калькулятор</a>
     `;
     return section;
   }
