@@ -1,0 +1,96 @@
+[
+  {
+    "id": "ecommerce-sredniy",
+    "title": "Интернет-магазин среднего размера",
+    "industryLabel": "Электронная коммерция",
+    "companyLabel": "120 сотрудников",
+    "summary": "Сезонные пики в «чёрную пятницу», высокая нагрузка на чат и почту.",
+    "highlight": "Типичный ритейл с пиками",
+    "answers": {
+      "industry": "ecommerce",
+      "companySize": "medium",
+      "hasSupportTeam": "yes",
+      "ticketsPerMonth": 4500,
+      "avgHandleMinutes": 7,
+      "peakSeason": true,
+      "peakMultiplier": 2.2,
+      "agentsCount": 14,
+      "avgSalary": 1100,
+      "toolsCost": 480,
+      "automationRate": 55,
+      "deflectionBoost": 25,
+      "botMonthlyCost": 599,
+      "implementationCost": 4500
+    }
+  },
+  {
+    "id": "saas-bystriy-rost",
+    "title": "Цифровой продукт на стадии роста",
+    "industryLabel": "Программное обеспечение",
+    "companyLabel": "45 сотрудников",
+    "summary": "Поддержку совмещают продакт и аккаунт-менеджеры — бот снимает рутину.",
+    "highlight": "Быстрая окупаемость",
+    "answers": {
+      "industry": "saas",
+      "companySize": "small",
+      "hasSupportTeam": "no",
+      "ticketsPerMonth": 1800,
+      "avgHandleMinutes": 12,
+      "peakSeason": false,
+      "agentsCountShared": 5,
+      "avgSalary": 1800,
+      "toolsCost": 220,
+      "automationRate": 40,
+      "deflectionBoost": 30,
+      "botMonthlyCost": 399,
+      "implementationCost": 2500
+    }
+  },
+  {
+    "id": "bank-krupnyy",
+    "title": "Региональный банк",
+    "industryLabel": "Финансы и банки",
+    "companyLabel": "более 250 сотрудников",
+    "summary": "Большой объём типовых запросов по картам и статусу заявок.",
+    "highlight": "Максимальная экономия",
+    "answers": {
+      "industry": "finance",
+      "companySize": "large",
+      "hasSupportTeam": "yes",
+      "ticketsPerMonth": 12000,
+      "avgHandleMinutes": 9,
+      "peakSeason": true,
+      "peakMultiplier": 1.6,
+      "agentsCount": 48,
+      "avgSalary": 1500,
+      "toolsCost": 2200,
+      "automationRate": 50,
+      "deflectionBoost": 20,
+      "botMonthlyCost": 1499,
+      "implementationCost": 12000
+    }
+  },
+  {
+    "id": "telecom-callcenter",
+    "title": "Телеком-оператор",
+    "industryLabel": "Телеком",
+    "companyLabel": "180 сотрудников",
+    "summary": "Колл-центр и чат: статус подключения, тарифы, сброс пароля.",
+    "highlight": "Снижение очереди",
+    "answers": {
+      "industry": "telecom",
+      "companySize": "medium",
+      "hasSupportTeam": "yes",
+      "ticketsPerMonth": 8000,
+      "avgHandleMinutes": 6,
+      "peakSeason": false,
+      "agentsCount": 32,
+      "avgSalary": 1000,
+      "toolsCost": 900,
+      "automationRate": 60,
+      "deflectionBoost": 15,
+      "botMonthlyCost": 899,
+      "implementationCost": 6000
+    }
+  }
+]

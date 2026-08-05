@@ -601,6 +601,233 @@ body {
   }
 }
 
+.шапка__навигация {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.шапка__ссылка {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--цвет-текст-мягкий);
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.шапка__ссылка:hover {
+  color: var(--цвет-бренд);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.шапка__ссылка--активна {
+  color: var(--цвет-бренд);
+  border-color: var(--цвет-линия);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.шапка__ссылка:focus-visible {
+  outline: 3px solid var(--цвет-акцент);
+  outline-offset: 2px;
+}
+
+.шапка__бренд {
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.оболочка--кейсы {
+  --макс-ширина: 1040px;
+}
+
+.кейсы__метка {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--цвет-текст-мягкий);
+}
+
+.кейсы__вступление {
+  margin-bottom: 1.5rem;
+  animation: появление 0.6s ease both;
+}
+
+.кейсы__секция-заголовок {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.кейсы__обзор {
+  margin-bottom: 1.75rem;
+  padding: 1.25rem;
+  background: var(--цвет-поверхность);
+  border: 1px solid var(--цвет-линия);
+  border-radius: var(--радиус);
+  box-shadow: var(--тень);
+  animation: подъём 0.55s ease both;
+}
+
+.кейсы__сводный-график {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.кейсы__список {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.кейс {
+  background: var(--цвет-поверхность);
+  border: 1px solid var(--цвет-линия);
+  border-radius: var(--радиус);
+  padding: 1.25rem;
+  box-shadow: var(--тень);
+  display: grid;
+  gap: 1.15rem;
+  animation: подъём 0.6s ease both;
+}
+
+.кейс__бейдж {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--цвет-акцент-текст);
+  background: #fff1d6;
+  border: 1px solid #f0d39a;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.кейс__название {
+  margin: 0 0 0.35rem;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.кейс__мета {
+  margin: 0 0 0.5rem;
+  color: var(--цвет-текст-мягкий);
+  font-size: 0.95rem;
+}
+
+.кейс__описание {
+  margin: 0;
+  color: var(--цвет-текст-мягкий);
+}
+
+.кейс__герой {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(11, 61, 58, 0.95), rgba(26, 92, 87, 0.9));
+  color: #f4fff9;
+}
+
+.кейс__герой-метка {
+  margin: 0 0 0.4rem;
+  opacity: 0.85;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.кейс__герой-цифра {
+  margin: 0;
+  font-family: var(--шрифт-цифры);
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.кейс__метрики {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.кейс__графики {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.кейс__параметры {
+  border: 1px solid var(--цвет-линия);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  background: #fff;
+}
+
+.кейс__параметры summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--цвет-бренд);
+}
+
+.кейс__параметры .детализация {
+  margin-top: 0.75rem;
+}
+
+.кейс__cta {
+  justify-self: start;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.кейсы__финал {
+  margin-top: 2rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  border-radius: var(--радиус);
+  background:
+    linear-gradient(135deg, rgba(224, 159, 62, 0.18), rgba(11, 61, 58, 0.08)),
+    var(--цвет-поверхность);
+  border: 1px solid var(--цвет-линия);
+}
+
+.кейсы__финал h2 {
+  margin: 0 0 0.5rem;
+}
+
+.кейсы__финал p {
+  margin: 0 0 1.25rem;
+  color: var(--цвет-текст-мягкий);
+}
+
+.кейсы__финал .кнопка {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .кейс__метрики {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .кейс__графики {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .кейс {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .оболочка--кейсы {
+    --макс-ширина: 1120px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

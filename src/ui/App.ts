@@ -234,10 +234,13 @@ export class App {
     const header = document.createElement('header');
     header.className = 'шапка';
     header.innerHTML = `
-      <div class="шапка__бренд">
+      <a class="шапка__бренд" href="./index.html" aria-label="На главную — ${this.config.brandName}">
         <img src="./logo.svg" alt="${this.config.brandName}" width="200" height="48" class="шапка__лого" />
-      </div>
-      <p class="шапка__бейдж">Для бизнеса · без сервера · PDF-отчёт</p>
+      </a>
+      <nav class="шапка__навигация" aria-label="Основная навигация">
+        <a class="шапка__ссылка шапка__ссылка--активна" href="./index.html" aria-current="page">Калькулятор</a>
+        <a class="шапка__ссылка" href="./cases.html">Кейсы</a>
+      </nav>
     `;
     return header;
   }

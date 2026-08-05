@@ -29,6 +29,8 @@ export function renderChart(
 
   if (chart.type === 'doughnut') {
     wrap.innerHTML = buildDoughnut(chart.labels, chart.values);
+  } else if (chart.type === 'line') {
+    wrap.innerHTML = buildLine(chart.labels, chart.values);
   } else {
     wrap.innerHTML = buildBars(chart.labels, chart.values);
   }
@@ -59,6 +61,47 @@ function buildBars(labels: string[], values: number[]): string {
     .join('');
 
   return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+}
+
+function buildLine(labels: string[], values: number[]): string {
+  const width = 320;
+  const height = 180;
+  const padX = 28;
+  const padY = 24;
+  const max = Math.max(...values.map((v) => Math.abs(v)), 1);
+  const min = Math.min(...values, 0);
+  const range = Math.max(max - min, 1);
+  const plotW = width - padX * 2;
+  const plotH = height - padY * 2 - 20;
+
+  const points = values.map((v, i) => {
+    const x = padX + (values.length === 1 ? plotW / 2 : (i / (values.length - 1)) * plotW);
+    const y = padY + plotH - ((v - min) / range) * plotH;
+    return { x, y, v, label: labels[i] ?? '' };
+  });
+
+  const path = points
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(' ');
+
+  const dots = points
+    .map((p) => {
+      const label = escapeXml(p.label);
+      return `
+        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#E09F3E" stroke="#0B3D3A" stroke-width="2" />
+        <text x="${p.x}" y="${height - 6}" text-anchor="middle" class="график-подпись">${label} мес</text>
+        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" class="график-значение">${Math.round(p.v)}</text>
+      `;
+    })
+    .join('');
+
+  const zeroY = padY + plotH - ((0 - min) / range) * plotH;
+
+  return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+    <line x1="${padX}" y1="${zeroY}" x2="${width - padX}" y2="${zeroY}" stroke="#c5d8d1" stroke-dasharray="4 4" />
+    <path d="${path}" fill="none" stroke="#0B3D3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    ${dots}
+  </svg>`;
 }
 
 function buildDoughnut(labels: string[], values: number[]): string {
