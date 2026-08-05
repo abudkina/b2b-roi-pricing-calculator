@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" role="img" aria-label="ROI 0;L:C;OB>@">
+  <rect x="0" y="4" width="40" height="40" rx="8" fill="#0B3D3A"/>
+  <path d="M8 34V18h5.2c3.4 0 5.4 1.8 5.4 4.5 0 2.8-2 4.5-5.4 4.5H11.6V34H8zm3.6-6.6h1.4c1.5 0 2.4-.8 2.4-2s-.9-1.9-2.4-1.9h-1.4v3.9zM24 34l5.8-12.8h4.1L40 34h-3.8l-1.1-2.6h-5.9L29 34H24zm5.9-5.4h3.4l-1.7-4.2-1.7 4.2z" fill="#E8F5F2"/>
+  <circle cx="33" cy="14" r="4.5" fill="#F4A261"/>
+  <text x="52" y="31" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="700" fill="#0B3D3A">ROI 0;L:C;OB>@</text>
+</svg>

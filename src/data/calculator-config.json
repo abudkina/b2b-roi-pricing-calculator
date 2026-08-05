@@ -1,0 +1,388 @@
+{
+  "id": "chatbot-roi",
+  "title": "Сколько денег вы сэкономите с чат-ботом?",
+  "subtitle": "Ответьте на несколько вопросов — получите отчёт с цифрами для руководства.",
+  "brandName": "ROI Калькулятор",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "heroFormulaId": "annualSavings",
+  "formspreeEndpoint": "https://formspree.io/f/xpwzgkqn",
+  "pricingHint": "Индивидуальный калькулятор под ваш продукт — от 1 500 $ за лида. Напишите нам после расчёта.",
+  "steps": [
+    {
+      "id": "company",
+      "title": "О компании",
+      "description": "Базовые параметры бизнеса для точного расчёта.",
+      "fields": [
+        {
+          "id": "industry",
+          "type": "select",
+          "label": "Отрасль",
+          "required": true,
+          "variable": "industry",
+          "placeholder": "Выберите отрасль",
+          "options": [
+            { "value": "ecommerce", "label": "Электронная коммерция" },
+            { "value": "saas", "label": "SaaS / ПО" },
+            { "value": "finance", "label": "Финансы и банки" },
+            { "value": "telecom", "label": "Телеком" },
+            { "value": "other", "label": "Другое" }
+          ]
+        },
+        {
+          "id": "companySize",
+          "type": "radio",
+          "label": "Размер компании",
+          "required": true,
+          "variable": "size",
+          "options": [
+            { "value": "small", "label": "До 50 сотрудников" },
+            { "value": "medium", "label": "50–250 сотрудников" },
+            { "value": "large", "label": "Более 250 сотрудников" }
+          ]
+        },
+        {
+          "id": "hasSupportTeam",
+          "type": "radio",
+          "label": "Есть ли выделенная служба поддержки?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Да" },
+            { "value": "no", "label": "Нет, совмещают роли" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "title": "Объём обращений",
+      "description": "Сколько запросов обрабатывает ваша команда.",
+      "fields": [
+        {
+          "id": "ticketsPerMonth",
+          "type": "number",
+          "label": "Обращений в месяц",
+          "required": true,
+          "variable": "tickets",
+          "min": 10,
+          "max": 1000000,
+          "step": 10,
+          "placeholder": "Например, 2500",
+          "unit": "шт.",
+          "defaultValue": 400,
+          "help": "Учитывайте чат, почту и мессенджеры."
+        },
+        {
+          "id": "avgHandleMinutes",
+          "type": "range",
+          "label": "Среднее время обработки одного обращения",
+          "required": true,
+          "variable": "handleMinutes",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "unit": "мин",
+          "defaultValue": 8,
+          "help": "От первого ответа до закрытия тикета."
+        },
+        {
+          "id": "peakSeason",
+          "type": "checkbox",
+          "label": "Есть сезонные пики нагрузки (чёрная пятница, отчётность и т.п.)",
+          "variable": "peakFlag",
+          "defaultValue": false,
+          "conditions": [
+            { "fieldId": "ticketsPerMonth", "operator": "gte", "value": 500 }
+          ]
+        },
+        {
+          "id": "peakMultiplier",
+          "type": "range",
+          "label": "На сколько вырастает нагрузка в пик",
+          "variable": "peakMult",
+          "min": 1.1,
+          "max": 3,
+          "step": 0.1,
+          "unit": "×",
+          "defaultValue": 1.5,
+          "conditions": [
+            { "fieldId": "peakSeason", "operator": "truthy" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "title": "Стоимость поддержки",
+      "description": "Фонд оплаты труда и текущие инструменты.",
+      "fields": [
+        {
+          "id": "agentsCount",
+          "type": "number",
+          "label": "Число операторов поддержки",
+          "required": true,
+          "variable": "agents",
+          "min": 1,
+          "max": 5000,
+          "step": 1,
+          "placeholder": "Например, 12",
+          "unit": "чел.",
+          "defaultValue": 8,
+          "conditions": [
+            { "fieldId": "hasSupportTeam", "operator": "eq", "value": "yes" }
+          ]
+        },
+        {
+          "id": "agentsCountShared",
+          "type": "number",
+          "label": "Сколько человек совмещают поддержку",
+          "required": true,
+          "variable": "agents",
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "placeholder": "Например, 3",
+          "unit": "чел.",
+          "defaultValue": 3,
+          "conditions": [
+            { "fieldId": "hasSupportTeam", "operator": "eq", "value": "no" }
+          ]
+        },
+        {
+          "id": "avgSalary",
+          "type": "number",
+          "label": "Средняя зарплата оператора в месяц",
+          "required": true,
+          "variable": "salary",
+          "min": 200,
+          "max": 20000,
+          "step": 50,
+          "placeholder": "Например, 1200",
+          "unit": "$",
+          "defaultValue": 1200,
+          "help": "Указывайте «грязную» зарплату в долларах."
+        },
+        {
+          "id": "toolsCost",
+          "type": "number",
+          "label": "Ежемесячные расходы на текущие инструменты",
+          "required": true,
+          "variable": "tools",
+          "min": 0,
+          "max": 100000,
+          "step": 10,
+          "placeholder": "Например, 400",
+          "unit": "$",
+          "defaultValue": 350
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Автоматизация",
+      "description": "Ожидаемый эффект от внедрения чат-бота.",
+      "fields": [
+        {
+          "id": "automationRate",
+          "type": "range",
+          "label": "Доля обращений, которые закроет бот без оператора",
+          "required": true,
+          "variable": "autoRate",
+          "min": 10,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "defaultValue": 45,
+          "help": "Типичный диапазон для FAQ и статуса заказа — 30–60%."
+        },
+        {
+          "id": "deflectionBoost",
+          "type": "range",
+          "label": "Ускорение ответа на оставшиеся обращения",
+          "required": true,
+          "variable": "speedBoost",
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "unit": "%",
+          "defaultValue": 20,
+          "conditions": [
+            { "fieldId": "automationRate", "operator": "gte", "value": 20 }
+          ]
+        },
+        {
+          "id": "botMonthlyCost",
+          "type": "number",
+          "label": "Стоимость чат-бота в месяц",
+          "required": true,
+          "variable": "botCost",
+          "min": 0,
+          "max": 50000,
+          "step": 10,
+          "placeholder": "Например, 499",
+          "unit": "$",
+          "defaultValue": 499
+        },
+        {
+          "id": "implementationCost",
+          "type": "number",
+          "label": "Разовая стоимость внедрения",
+          "required": true,
+          "variable": "implCost",
+          "min": 0,
+          "max": 200000,
+          "step": 100,
+          "placeholder": "Например, 3000",
+          "unit": "$",
+          "defaultValue": 3000
+        },
+        {
+          "id": "contactEmail",
+          "type": "email",
+          "label": "Электронная почта для отчёта (необязательно)",
+          "placeholder": "вы@компания.ru",
+          "help": "Можно указать сейчас или позже на экране результатов."
+        },
+        {
+          "id": "companyName",
+          "type": "text",
+          "label": "Название компании (необязательно)",
+          "placeholder": "ООО «Пример»",
+          "conditions": [
+            { "fieldId": "contactEmail", "operator": "truthy" }
+          ]
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "industryFactor",
+      "label": "Отраслевой коэффициент",
+      "expression": "industryFactor",
+      "format": "number"
+    },
+    {
+      "id": "sizeFactor",
+      "label": "Коэффициент масштаба",
+      "expression": "sizeFactor",
+      "format": "number"
+    },
+    {
+      "id": "effectiveTickets",
+      "label": "Эффективный объём обращений",
+      "expression": "tickets * (peakFlag ? ((11 + peakMult) / 12) : 1) * industryFactor * sizeFactor",
+      "format": "number",
+      "unit": "шт./мес",
+      "chartSeries": true
+    },
+    {
+      "id": "laborHours",
+      "label": "Часы труда в месяц",
+      "expression": "effectiveTickets * handleMinutes / 60",
+      "format": "number",
+      "unit": "ч",
+      "chartSeries": true
+    },
+    {
+      "id": "hourlyRate",
+      "label": "Стоимость часа оператора",
+      "expression": "salary / 160",
+      "format": "currency"
+    },
+    {
+      "id": "monthlyLaborCost",
+      "label": "Фонд оплаты поддержки в месяц",
+      "expression": "laborHours * hourlyRate",
+      "format": "currency",
+      "chartSeries": true
+    },
+    {
+      "id": "automatedTickets",
+      "label": "Обращений закрывает бот",
+      "expression": "effectiveTickets * (autoRate / 100)",
+      "format": "number",
+      "unit": "шт./мес"
+    },
+    {
+      "id": "timeSavedHours",
+      "label": "Сэкономленные часы в месяц",
+      "expression": "(automatedTickets * handleMinutes / 60) + ((effectiveTickets - automatedTickets) * handleMinutes / 60 * (speedBoost / 100))",
+      "format": "number",
+      "unit": "ч",
+      "chartSeries": true
+    },
+    {
+      "id": "monthlySavingsGross",
+      "label": "Валовая экономия в месяц",
+      "expression": "timeSavedHours * hourlyRate",
+      "format": "currency"
+    },
+    {
+      "id": "monthlySavingsNet",
+      "label": "Чистая экономия в месяц",
+      "expression": "monthlySavingsGross - botCost",
+      "format": "currency",
+      "highlight": true,
+      "chartSeries": true
+    },
+    {
+      "id": "annualSavings",
+      "label": "Чистая экономия за год",
+      "expression": "monthlySavingsNet * 12 - implCost",
+      "format": "currency",
+      "highlight": true
+    },
+    {
+      "id": "paybackMonths",
+      "label": "Срок окупаемости",
+      "expression": "monthlySavingsNet > 0 ? implCost / monthlySavingsNet : 999",
+      "format": "months",
+      "unit": "мес"
+    },
+    {
+      "id": "roiPercent",
+      "label": "ROI за первый год",
+      "expression": "(implCost + botCost * 12) > 0 ? (annualSavings / (implCost + botCost * 12)) * 100 : 0",
+      "format": "percent",
+      "highlight": true
+    },
+{
+          "id": "fteFreed",
+          "label": "Эквивалент освобождённых ставок",
+          "expression": "timeSavedHours / 160",
+          "format": "number",
+          "unit": "ставки"
+        },
+    {
+      "id": "currentAnnualCost",
+      "label": "Текущие годовые затраты на поддержку",
+      "expression": "(monthlyLaborCost + tools) * 12",
+      "format": "currency",
+      "chartSeries": true
+    },
+    {
+      "id": "newAnnualCost",
+      "label": "Годовые затраты с ботом",
+      "expression": "((laborHours - timeSavedHours) * hourlyRate + tools + botCost) * 12 + implCost",
+      "format": "currency",
+      "chartSeries": true
+    }
+  ],
+  "charts": [
+    {
+      "id": "costCompare",
+      "title": "Затраты: сейчас vs с чат-ботом",
+      "type": "bar",
+      "seriesKeys": ["currentAnnualCost", "newAnnualCost"],
+      "labels": ["Сейчас (год)", "С ботом (год)"]
+    },
+    {
+      "id": "monthlyBreakdown",
+      "title": "Ежемесячная динамика эффекта",
+      "type": "doughnut",
+      "seriesKeys": ["monthlySavingsNet", "botCost", "timeSavedHours"],
+      "labels": ["Чистая экономия, $", "Стоимость бота, $", "Часы экономии"]
+    }
+  ]
+}

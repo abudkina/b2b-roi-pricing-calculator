@@ -1,0 +1,611 @@
+/* Дизайн-токены: глубокий изумруд + песчаный фон + янтарный акцент */
+:root {
+  --цвет-фон: #eef4f1;
+  --цвет-фон-2: #d9e8e2;
+  --цвет-поверхность: #fbfdfc;
+  --цвет-текст: #102820;
+  --цвет-текст-мягкий: #3d5a54;
+  --цвет-бренд: #0b3d3a;
+  --цвет-бренд-светлый: #1a5c57;
+  --цвет-акцент: #e09f3e;
+  --цвет-акцент-текст: #1a1205;
+  --цвет-ошибка: #9b2226;
+  --цвет-успех: #2a6f4e;
+  --цвет-линия: #c5d8d1;
+  --тень: 0 18px 40px rgba(11, 61, 58, 0.08);
+  --радиус: 18px;
+  --шрифт: 'Manrope', 'Segoe UI', sans-serif;
+  --шрифт-цифры: 'JetBrains Mono', ui-monospace, monospace;
+  --макс-ширина: 920px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--шрифт);
+  color: var(--цвет-текст);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #cfe8e0 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #f3d9a4 0%, transparent 45%),
+    linear-gradient(165deg, var(--цвет-фон), var(--цвет-фон-2));
+  background-attachment: fixed;
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--цвет-бренд);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.оболочка {
+  max-width: var(--макс-ширина);
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.шапка {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0 1.25rem;
+  animation: появление 0.6s ease both;
+}
+
+.шапка__лого {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.шапка__бейдж {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--цвет-текст-мягкий);
+  border: 1px solid var(--цвет-линия);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.основное {
+  display: block;
+}
+
+.мастер__бренд-заголовок {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--цвет-бренд);
+  animation: появление 0.7s 0.05s ease both;
+}
+
+.мастер__лид {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--цвет-текст);
+}
+
+.мастер__подзаголовок {
+  margin: 0 0 1.5rem;
+  color: var(--цвет-текст-мягкий);
+  max-width: 36rem;
+}
+
+.прогресс {
+  margin-bottom: 1.25rem;
+}
+
+.прогресс__текст {
+  font-size: 0.9rem;
+  color: var(--цвет-текст-мягкий);
+  margin-bottom: 0.4rem;
+}
+
+.прогресс__полоса {
+  height: 8px;
+  background: rgba(11, 61, 58, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.прогресс__полоса span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--цвет-бренд), var(--цвет-акцент));
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+.мастер__карточка {
+  background: var(--цвет-поверхность);
+  border: 1px solid var(--цвет-линия);
+  border-radius: var(--радиус);
+  padding: 1.25rem;
+  box-shadow: var(--тень);
+  animation: подъём 0.55s ease both;
+}
+
+.мастер__карточка h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+}
+
+.мастер__описание {
+  margin: 0 0 1.25rem;
+  color: var(--цвет-текст-мягкий);
+}
+
+.мастер__поля {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.поле__метка {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.поле__обязательно {
+  color: var(--цвет-ошибка);
+}
+
+.поле__подсказка {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+  color: var(--цвет-текст-мягкий);
+}
+
+.поле__ввод,
+.поле__слайдер {
+  width: 100%;
+  font: inherit;
+}
+
+.поле__ввод {
+  appearance: none;
+  border: 1px solid var(--цвет-линия);
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  color: var(--цвет-текст);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.поле__ввод:focus {
+  outline: none;
+  border-color: var(--цвет-бренд);
+  box-shadow: 0 0 0 3px rgba(11, 61, 58, 0.18);
+}
+
+.поле__ошибка {
+  margin: 0.35rem 0 0;
+  color: var(--цвет-ошибка);
+  font-size: 0.88rem;
+}
+
+.поле__единица {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--цвет-текст-мягкий);
+}
+
+.поле__радио-группа {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.поле__радио,
+.поле__чекбокс {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--цвет-линия);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.поле__радио:has(input:checked),
+.поле__чекбокс:has(input:checked) {
+  border-color: var(--цвет-бренд);
+  background: #e8f3f0;
+}
+
+.поле__диапазон {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.поле__значение-слайдера {
+  font-family: var(--шрифт-цифры);
+  font-weight: 700;
+  color: var(--цвет-бренд);
+}
+
+.поле__слайдер {
+  accent-color: var(--цвет-бренд);
+}
+
+.мастер__действия,
+.панель-действий__кнопки {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.кнопка {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1.2rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s, opacity 0.2s;
+}
+
+.кнопка:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.кнопка:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.кнопка:focus-visible {
+  outline: 3px solid var(--цвет-акцент);
+  outline-offset: 2px;
+}
+
+.кнопка--основная {
+  background: var(--цвет-бренд);
+  color: #f7fffc;
+}
+
+.кнопка--основная:not(:disabled):hover {
+  background: var(--цвет-бренд-светлый);
+}
+
+.кнопка--вторичная {
+  background: #fff;
+  color: var(--цвет-бренд);
+  border: 1px solid var(--цвет-линия);
+}
+
+.кнопка--текст {
+  background: transparent;
+  color: var(--цвет-текст-мягкий);
+  text-decoration: underline;
+}
+
+.сообщение {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.сообщение--ошибка {
+  background: #fde8e8;
+  color: var(--цвет-ошибка);
+  border: 1px solid #f0b4b4;
+}
+
+.сообщение--статус {
+  background: #e5f4ec;
+  color: var(--цвет-успех);
+  border: 1px solid #b7dcc8;
+}
+
+.отчёт {
+  background: var(--цвет-поверхность);
+  border: 1px solid var(--цвет-линия);
+  border-radius: var(--радиус);
+  padding: 1.25rem;
+  box-shadow: var(--тень);
+}
+
+.отчёт__шапка {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.отчёт__шапка h2 {
+  margin: 0.5rem 0 0;
+  font-size: 1.5rem;
+}
+
+.отчёт__дата {
+  margin: 0;
+  color: var(--цвет-текст-мягкий);
+  font-size: 0.9rem;
+}
+
+.отчёт__герой {
+  text-align: center;
+  padding: 2rem 1rem;
+  margin: 0 0 1.5rem;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(11, 61, 58, 0.95), rgba(26, 92, 87, 0.9)),
+    #0b3d3a;
+  color: #f4fff9;
+  animation: пульс-свечения 2.4s ease-in-out infinite;
+}
+
+.отчёт__герой-метка {
+  margin: 0 0 0.5rem;
+  opacity: 0.85;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.герой-цифра {
+  margin: 0;
+  font-family: var(--шрифт-цифры);
+  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.отчёт__метрики {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.метрика {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--цвет-линия);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.метрика--акцент {
+  border-color: var(--цвет-акцент);
+  background: #fff8eb;
+}
+
+.метрика__подпись {
+  font-size: 0.85rem;
+  color: var(--цвет-текст-мягкий);
+}
+
+.метрика__значение {
+  font-family: var(--шрифт-цифры);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.отчёт__графики {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.график {
+  border: 1px solid var(--цвет-линия);
+  border-radius: 14px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.график__заголовок {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.график__холст svg {
+  width: 100%;
+  height: auto;
+}
+
+.график-подпись,
+.график-значение {
+  font-size: 10px;
+  fill: #3d5a54;
+  font-family: var(--шрифт);
+}
+
+.график__пончик {
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.график__пончик svg {
+  max-width: 180px;
+  margin: 0 auto;
+}
+
+.график__легенда {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.график__легенда li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.график__легенда span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.детализация {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.детализация dt {
+  font-weight: 600;
+  color: var(--цвет-текст-мягкий);
+  font-size: 0.9rem;
+}
+
+.детализация dd {
+  margin: 0 0 0.65rem;
+  font-family: var(--шрифт-цифры);
+  font-weight: 600;
+}
+
+.панель-действий {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--радиус);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--цвет-линия);
+  display: grid;
+  gap: 1rem;
+}
+
+.форма-почты__ряд {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.подвал {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--цвет-линия);
+  color: var(--цвет-текст-мягкий);
+  font-size: 0.9rem;
+}
+
+.подвал__копия {
+  opacity: 0.8;
+}
+
+@keyframes появление {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes подъём {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes пульс-свечения {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 159, 62, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(224, 159, 62, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .оболочка {
+    padding: 1.5rem 1.5rem 4rem;
+  }
+
+  .мастер__карточка,
+  .отчёт,
+  .панель-действий {
+    padding: 1.75rem;
+  }
+
+  .отчёт__метрики {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .график__пончик {
+    grid-template-columns: 180px 1fr;
+  }
+
+  .детализация {
+    grid-template-columns: 1fr auto;
+  }
+
+  .детализация dd {
+    margin-bottom: 0.35rem;
+    text-align: right;
+  }
+
+  .форма-почты__ряд {
+    grid-template-columns: 1fr auto;
+  }
+
+  .отчёт__графики {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --макс-ширина: 1040px;
+  }
+
+  .герой-цифра {
+    font-size: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
