@@ -6,7 +6,6 @@ import { renderChart } from './charts';
 import { AnimatedCounter } from './AnimatedCounter';
 import { logger } from '../utils/logger';
 import { assetUrl, brandLogoHtml } from '../utils/paths';
-import logoMarkUrl from '../assets/logo-mark.svg';
 
 interface CaseWithResult {
   study: CaseStudy;
@@ -83,7 +82,6 @@ export class CasesPage {
     header.innerHTML = `
       ${brandLogoHtml({
         brandName: this.config.brandName,
-        markUrl: logoMarkUrl,
         href: assetUrl('index.html'),
       })}
       <nav class="шапка__навигация" aria-label="Основная навигация">

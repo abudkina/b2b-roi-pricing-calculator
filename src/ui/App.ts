@@ -16,7 +16,6 @@ import {
 import { formatByType, formatCurrency } from '../utils/format';
 import { readFileAsDataUrl } from '../utils/validation';
 import { assetUrl, brandLogoHtml } from '../utils/paths';
-import logoMarkUrl from '../assets/logo-mark.svg';
 import { runCalculation } from '../services/calcService';
 import { exportReportToPdf } from '../services/pdfExport';
 import { sendResultsEmail } from '../services/emailService';
@@ -238,7 +237,6 @@ export class App {
     header.innerHTML = `
       ${brandLogoHtml({
         brandName: this.config.brandName,
-        markUrl: logoMarkUrl,
         href: assetUrl('index.html'),
       })}
       <nav class="шапка__навигация" aria-label="Основная навигация">
@@ -366,10 +364,7 @@ export class App {
       <div class="отчёт__шапка">
         ${brandLogoHtml({
           brandName: this.config.brandName,
-          markUrl: logoMarkUrl,
-          imgClass: 'отчёт__лого',
-          width: 36,
-          height: 36,
+          markClass: 'отчёт__лого',
         })}
         <h2 id="заголовок-результатов">Отчёт об экономии</h2>
         <p class="отчёт__дата">Дата: ${new Date().toLocaleDateString('ru-RU')}</p>

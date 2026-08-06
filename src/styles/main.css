@@ -97,11 +97,21 @@ body {
 
 .шапка__лого-знак,
 .отчёт__лого {
-  display: block;
+  display: inline-flex;
   width: 40px;
   height: 40px;
   border-radius: 10px;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.шапка__лого-знак svg,
+.отчёт__лого svg,
+.отчёт__лого img,
+.шапка__лого-знак img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .отчёт__лого {
