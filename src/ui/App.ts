@@ -416,15 +416,49 @@ export class App {
     panel.className = 'панель-действий';
 
     const logoBlock = document.createElement('div');
-    logoBlock.className = 'панель-действий__лого';
-    logoBlock.innerHTML = `<label for="загрузка-лого">Логотип компании для PDF</label>`;
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.id = 'загрузка-лого';
-    fileInput.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
-    fileInput.setAttribute('aria-label', 'Загрузить логотип компании');
+    logoBlock.className = 'загрузка-лого';
+    logoBlock.innerHTML = `
+      <div class="загрузка-лого__заголовок">
+        <span class="загрузка-лого__название">Логотип компании для PDF</span>
+        <span class="загрузка-лого__подсказка">PNG, JPEG, WEBP или SVG · до 2 МБ</span>
+      </div>
+      <label class="загрузка-лого__зона" for="загрузка-лого">
+        <input type="file" id="загрузка-лого" class="загрузка-лого__инпут" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Загрузить логотип компании" />
+        <span class="загрузка-лого__превью" hidden>
+          <img alt="Превью логотипа" width="48" height="48" />
+        </span>
+        <span class="загрузка-лого__иконка" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="загрузка-лого__текст">
+          <strong class="загрузка-лого__действие">Выберите файл</strong>
+          <span class="загрузка-лого__файл">или перетащите сюда</span>
+        </span>
+      </label>
+    `;
+    const fileInput = logoBlock.querySelector('#загрузка-лого') as HTMLInputElement;
+    const dropZone = logoBlock.querySelector('.загрузка-лого__зона') as HTMLLabelElement;
     fileInput.addEventListener('change', () => void this.onLogoSelected(fileInput));
-    logoBlock.appendChild(fileInput);
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('загрузка-лого__зона--над');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('загрузка-лого__зона--над');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('загрузка-лого__зона--над');
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      void this.onLogoSelected(fileInput);
+    });
 
     const emailForm = document.createElement('form');
     emailForm.className = 'форма-почты';
@@ -490,16 +524,36 @@ export class App {
     this.globalError = '';
     const file = input.files?.[0];
     if (!file) return;
+    const zone = this.root.querySelector('.загрузка-лого__зона');
+    const previewWrap = this.root.querySelector('.загрузка-лого__превью') as HTMLElement | null;
+    const previewImg = previewWrap?.querySelector('img') as HTMLImageElement | null;
+    const action = this.root.querySelector('.загрузка-лого__действие');
+    const fileLabel = this.root.querySelector('.загрузка-лого__файл');
+    const icon = this.root.querySelector('.загрузка-лого__иконка') as HTMLElement | null;
+
     try {
       this.logoDataUrl = await readFileAsDataUrl(file);
       this.statusMessage = 'Логотип загружен и будет добавлен в PDF';
       const logo = this.root.querySelector('.отчёт__лого') as HTMLImageElement | null;
       if (logo) logo.src = this.logoDataUrl;
+      if (previewWrap && previewImg) {
+        previewImg.src = this.logoDataUrl;
+        previewWrap.hidden = false;
+      }
+      if (icon) icon.hidden = true;
+      if (action) action.textContent = 'Заменить файл';
+      if (fileLabel) fileLabel.textContent = file.name;
+      zone?.classList.add('загрузка-лого__зона--готово');
     } catch (error) {
       this.logoDataUrl = null;
       this.globalError =
         error instanceof Error ? error.message : 'Не удалось загрузить изображение';
       input.value = '';
+      if (previewWrap) previewWrap.hidden = true;
+      if (icon) icon.hidden = false;
+      if (action) action.textContent = 'Выберите файл';
+      if (fileLabel) fileLabel.textContent = 'или перетащите сюда';
+      zone?.classList.remove('загрузка-лого__зона--готово');
     }
     // Обновить только сообщения
     const panel = this.root.querySelector('.панель-действий');
