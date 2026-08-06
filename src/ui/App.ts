@@ -444,14 +444,14 @@ export class App {
     fileInput.addEventListener('change', () => void this.onLogoSelected(fileInput));
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('загрузка-лого__зона--над');
+      dropZone.classList.add('загрузка-лого__зона--активна');
     });
     dropZone.addEventListener('dragleave', () => {
-      dropZone.classList.remove('загрузка-лого__зона--над');
+      dropZone.classList.remove('загрузка-лого__зона--активна');
     });
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('загрузка-лого__зона--над');
+      dropZone.classList.remove('загрузка-лого__зона--активна');
       const file = e.dataTransfer?.files?.[0];
       if (!file) return;
       const dt = new DataTransfer();
