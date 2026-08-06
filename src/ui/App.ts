@@ -15,7 +15,8 @@ import {
 } from '../utils/storage';
 import { formatByType, formatCurrency } from '../utils/format';
 import { readFileAsDataUrl } from '../utils/validation';
-import { assetUrl } from '../utils/paths';
+import { assetUrl, brandLogoHtml } from '../utils/paths';
+import logoMarkUrl from '../assets/logo-mark.svg';
 import { runCalculation } from '../services/calcService';
 import { exportReportToPdf } from '../services/pdfExport';
 import { sendResultsEmail } from '../services/emailService';
@@ -235,9 +236,11 @@ export class App {
     const header = document.createElement('header');
     header.className = 'шапка';
     header.innerHTML = `
-      <a class="шапка__бренд" href="${assetUrl('index.html')}" aria-label="На главную — ${this.config.brandName}">
-        <img src="${assetUrl('logo.svg')}" alt="${this.config.brandName}" width="200" height="48" class="шапка__лого" />
-      </a>
+      ${brandLogoHtml({
+        brandName: this.config.brandName,
+        markUrl: logoMarkUrl,
+        href: assetUrl('index.html'),
+      })}
       <nav class="шапка__навигация" aria-label="Основная навигация">
         <a class="шапка__ссылка шапка__ссылка--активна" href="${assetUrl('index.html')}" aria-current="page">Калькулятор</a>
         <a class="шапка__ссылка" href="${assetUrl('cases.html')}">Кейсы</a>
@@ -361,7 +364,13 @@ export class App {
 
     report.innerHTML = `
       <div class="отчёт__шапка">
-        <img class="отчёт__лого" src="${assetUrl('logo.svg')}" alt="${this.config.brandName}" width="180" height="44" />
+        ${brandLogoHtml({
+          brandName: this.config.brandName,
+          markUrl: logoMarkUrl,
+          imgClass: 'отчёт__лого',
+          width: 36,
+          height: 36,
+        })}
         <h2 id="заголовок-результатов">Отчёт об экономии</h2>
         <p class="отчёт__дата">Дата: ${new Date().toLocaleDateString('ru-RU')}</p>
       </div>

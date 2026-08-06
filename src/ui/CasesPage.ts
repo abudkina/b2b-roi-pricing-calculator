@@ -5,7 +5,8 @@ import { formatByType, formatCurrency, formatMonths, formatPercent } from '../ut
 import { renderChart } from './charts';
 import { AnimatedCounter } from './AnimatedCounter';
 import { logger } from '../utils/logger';
-import { assetUrl } from '../utils/paths';
+import { assetUrl, brandLogoHtml } from '../utils/paths';
+import logoMarkUrl from '../assets/logo-mark.svg';
 
 interface CaseWithResult {
   study: CaseStudy;
@@ -80,9 +81,11 @@ export class CasesPage {
     const header = document.createElement('header');
     header.className = 'шапка';
     header.innerHTML = `
-      <a class="шапка__бренд" href="${assetUrl('index.html')}" aria-label="На главную — ${this.config.brandName}">
-        <img src="${assetUrl('logo.svg')}" alt="${this.config.brandName}" width="200" height="48" class="шапка__лого" />
-      </a>
+      ${brandLogoHtml({
+        brandName: this.config.brandName,
+        markUrl: logoMarkUrl,
+        href: assetUrl('index.html'),
+      })}
       <nav class="шапка__навигация" aria-label="Основная навигация">
         <a class="шапка__ссылка" href="${assetUrl('index.html')}">Калькулятор</a>
         <a class="шапка__ссылка шапка__ссылка--активна" href="${assetUrl('cases.html')}" aria-current="page">Кейсы</a>

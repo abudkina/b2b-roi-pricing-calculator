@@ -74,6 +74,45 @@ body {
   animation: появление 0.6s ease both;
 }
 
+.шапка__бренд {
+  text-decoration: none;
+  display: inline-flex;
+  color: inherit;
+}
+
+.бренд {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.бренд__название {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--цвет-бренд);
+  line-height: 1.1;
+}
+
+.шапка__лого-знак,
+.отчёт__лого {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.отчёт__лого {
+  width: 36px;
+  height: 36px;
+}
+
+.бренд--в-отчёте {
+  margin-bottom: 0.35rem;
+}
+
 .шапка__лого {
   display: block;
   height: 44px;
@@ -746,11 +785,6 @@ body {
 .шапка__ссылка:focus-visible {
   outline: 3px solid var(--цвет-акцент);
   outline-offset: 2px;
-}
-
-.шапка__бренд {
-  text-decoration: none;
-  display: inline-flex;
 }
 
 .оболочка--кейсы {
