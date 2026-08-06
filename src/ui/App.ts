@@ -538,8 +538,10 @@ export class App {
     try {
       this.logoDataUrl = await readFileAsDataUrl(file);
       this.statusMessage = 'Логотип загружен и будет добавлен в PDF';
-      const logo = this.root.querySelector('.отчёт__лого') as HTMLImageElement | null;
-      if (logo) logo.src = this.logoDataUrl;
+      const logoSlot = this.root.querySelector('.отчёт__лого');
+      if (logoSlot) {
+        logoSlot.innerHTML = `<img src="${this.logoDataUrl}" alt="" width="36" height="36" />`;
+      }
       if (previewWrap && previewImg) {
         previewImg.src = this.logoDataUrl;
         previewWrap.hidden = false;

@@ -28,8 +28,10 @@ export async function exportReportToPdf(options: PdfExportOptions): Promise<Blob
           clone.classList.add('pdf-экспорт');
         }
         if (logoDataUrl) {
-          const logo = doc.querySelector('.отчёт__лого') as HTMLImageElement | null;
-          if (logo) logo.src = logoDataUrl;
+          const logo = doc.querySelector('.отчёт__лого');
+          if (logo) {
+            logo.innerHTML = `<img src="${logoDataUrl}" alt="" width="36" height="36" />`;
+          }
         }
       },
     });
