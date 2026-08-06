@@ -558,6 +558,7 @@ body {
 .загрузка-лого__зона:focus-within,
 .загрузка-лого__зона--активна {
   border-color: var(--цвет-бренд);
+  background: #e8f3f0;
   box-shadow: 0 0 0 3px rgba(11, 61, 58, 0.16);
   outline: none;
 }
