@@ -1,13 +1,10 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
-/** Базовый путь для GitHub Pages: https://abudkina.github.io/b2b-roi-pricing-calculator/ */
-const repoBase = '/b2b-roi-pricing-calculator/';
-
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   root: '.',
-  // В dev оставляем '/', в production — путь репозитория на GitHub Pages
-  base: command === 'serve' ? '/' : repoBase,
+  // Относительные пути — работают на GitHub Pages (/docs) и на CDN
+  base: './',
   publicDir: 'public',
   build: {
     outDir: 'dist',
@@ -27,4 +24,4 @@ export default defineConfig(({ command }) => ({
     port: 5173,
     open: false,
   },
-}));
+});
